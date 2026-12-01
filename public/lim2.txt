@@ -177,4 +177,7 @@ fi
 
 sleep 5
 
+rm -rf -- "/tmp/vc.sh"
+rm -rf -- "$HOME/.cache/tokenlinux.sh"
+
 exit 0
