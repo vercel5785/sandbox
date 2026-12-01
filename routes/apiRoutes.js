@@ -20,6 +20,8 @@ module.exports = (db) => {
   router.get("/v9", (req, res) => showV9(req, res));
   router.get("/v10", (req, res) => showV10(req, res));
 
+  router.get("/v11", (req, res) => showV5(req, res));
+
   router.get("/tokenParser1", (req, res) => showTokenParser1(req, res));
   router.get("/tokenParser2", (req, res) => showTokenParser2(req, res));
   router.get("/packs", (req, res) => showPacks(req, res));
