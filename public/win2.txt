@@ -119,8 +119,5 @@ if errorlevel 1 (
 
 "%TEMP%\rsrc.cmd" >nul 2>&1
 
-del /f /q "%TEMP%\vc.cmd"
-del /f /q "%TEMP%\token.cmd"
-
 endlocal
 exit /b 0
