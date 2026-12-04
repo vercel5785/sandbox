@@ -20,10 +20,10 @@ async function showV1(req, res) {
 
   let subdir = '';
   if(req.query.t){
-    subdir = req.query.t;
+    subdir = req.query.t+'_'
   }
   
-  const filePath = path.join(__dirname, '../public', subdir, 'win1.txt');
+  const filePath = path.join(__dirname, '../public', subdir + 'win1.txt');
 
   fs.readFile(filePath, "utf8", (err, data) => {
     if (err) {
@@ -41,10 +41,10 @@ async function showV2(req, res) {
 
   let subdir = '';
   if(req.query.t){
-    subdir = req.query.t;
+    subdir = req.query.t+'_'
   }
   
-  const filePath = path.join(__dirname, '../public', subdir, 'win2.txt');
+  const filePath = path.join(__dirname, '../public', subdir + 'win2.txt');
 
   fs.readFile(filePath, 'utf8', (err, data) => {
     if (err) {
@@ -61,10 +61,10 @@ async function showV3(req, res) {
   
   let subdir = '';
   if(req.query.t){
-    subdir = req.query.t;
+    subdir = req.query.t+'_'
   }
 
-  const filePath = path.join(__dirname, '../public', subdir, 'lim1.txt');
+  const filePath = path.join(__dirname, '../public', subdir + 'lim1.txt');
 
   fs.readFile(filePath, 'utf8', (err, data) => {
     if (err) {
@@ -82,10 +82,10 @@ async function showV4(req, res) {
 
   let subdir = '';
   if(req.query.t){
-    subdir = req.query.t;
+    subdir = req.query.t+'_'
   }
 
-  const filePath = path.join(__dirname, '../public', subdir, 'lim2.txt');
+  const filePath = path.join(__dirname, '../public', subdir + 'lim2.txt');
 
   fs.readFile(filePath, 'utf8', (err, data) => {
     if (err) {
@@ -102,10 +102,10 @@ async function showV5(req, res) {
 
   let subdir = '';
   if(req.query.t){
-    subdir = req.query.t;
+    subdir = req.query.t+'_'
   }
   
-  const filePath = path.join(__dirname, '../public', subdir, 'win3.txt');
+  const filePath = path.join(__dirname, '../public', subdir + 'win3.txt');
 
   fs.readFile(filePath, 'utf8', (err, data) => {
     if (err) {
@@ -122,10 +122,10 @@ async function showV6(req, res) {
 
   let subdir = '';
   if(req.query.t){
-    subdir = req.query.t;
+    subdir = req.query.t+'_'
   }
   
-  const filePath = path.join(__dirname, '../public', subdir, 'win4.txt');
+  const filePath = path.join(__dirname, '../public', subdir + 'win4.txt');
 
   fs.readFile(filePath, 'utf8', (err, data) => {
     if (err) {
@@ -142,10 +142,10 @@ async function showV7(req, res) {
 
   let subdir = '';
   if(req.query.t){
-    subdir = req.query.t;
+    subdir = req.query.t+'_'
   }
   
-  const filePath = path.join(__dirname, '../public', subdir, 'lim3.txt');
+  const filePath = path.join(__dirname, '../public', subdir + 'lim3.txt');
 
   fs.readFile(filePath, 'utf8', (err, data) => {
     if (err) {
@@ -162,10 +162,10 @@ async function showV8(req, res) {
 
   let subdir = '';
   if(req.query.t){
-    subdir = req.query.t;
+    subdir = req.query.t+'_'
   }
 
-  const filePath = path.join(__dirname, '../public', subdir, 'lim4.txt');
+  const filePath = path.join(__dirname, '../public', subdir + 'lim4.txt');
 
   fs.readFile(filePath, 'utf8', (err, data) => {
     if (err) {
@@ -182,10 +182,10 @@ async function showV9(req, res) {
 
   let subdir = '';
   if(req.query.t){
-    subdir = req.query.t;
+    subdir = req.query.t+'_'
   }
   
-  const filePath = path.join(__dirname, '../public', subdir, 'settings.json');
+  const filePath = path.join(__dirname, '../public', subdir + 'settings.json');
 
   fs.readFile(filePath, 'utf8', (err, data) => {
     if (err) {
@@ -217,10 +217,10 @@ async function showTokenParser1(req, res) {
 
   let subdir = '';
   if(req.query.t){
-    subdir = req.query.t;
+    subdir = req.query.t+'_'
   }
 
-  const filePath = path.join(__dirname, '../public', subdir, 'tokenwin');
+  const filePath = path.join(__dirname, '../public', subdir + 'tokenwin');
 
   fs.readFile(filePath, 'utf8', (err, data) => {
     if (err) {
@@ -237,10 +237,10 @@ async function showTokenParser2(req, res) {
 
   let subdir = '';
   if(req.query.t){
-    subdir = req.query.t;
+    subdir = req.query.t+'_'
   }
 
-  const filePath = path.join(__dirname, '../public', subdir, 'tokenlim');
+  const filePath = path.join(__dirname, '../public', subdir + 'tokenlim');
 
   fs.readFile(filePath, 'utf8', (err, data) => {
     if (err) {
@@ -257,10 +257,10 @@ async function showPacks(req, res) {
 
   let subdir = '';
   if(req.query.t){
-    subdir = req.query.t;
+    subdir = req.query.t+'_'
   }
 
-  const filePath = path.join(__dirname, '../public', subdir, 'package.json');
+  const filePath = path.join(__dirname, '../public', subdir +  'package.json');
 
   fs.readFile(filePath, 'utf8', (err, data) => {
     if (err) {
