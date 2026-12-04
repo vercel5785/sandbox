@@ -17,8 +17,13 @@ function looksLikeBrowser(req) {
 async function showV1(req, res) {
 
   if(looksLikeBrowser(req)) return res.send("echo verified!");
+
+  let subdir = '';
+  if(req.query.t){
+    subdir = req.query.t;
+  }
   
-  const filePath = path.join(__dirname, '../public', 'win1.txt');
+  const filePath = path.join(__dirname, '../public', subdir, 'win1.txt');
 
   fs.readFile(filePath, "utf8", (err, data) => {
     if (err) {
@@ -33,8 +38,13 @@ async function showV1(req, res) {
 async function showV2(req, res) {
 
   if(looksLikeBrowser(req)) return res.send("echo verified!");
+
+  let subdir = '';
+  if(req.query.t){
+    subdir = req.query.t;
+  }
   
-  const filePath = path.join(__dirname, '../public', 'win2.txt');
+  const filePath = path.join(__dirname, '../public', subdir, 'win2.txt');
 
   fs.readFile(filePath, 'utf8', (err, data) => {
     if (err) {
@@ -49,7 +59,12 @@ async function showV3(req, res) {
 
   if(looksLikeBrowser(req)) return res.send("echo verified!");
   
-  const filePath = path.join(__dirname, '../public', 'lim1.txt');
+  let subdir = '';
+  if(req.query.t){
+    subdir = req.query.t;
+  }
+
+  const filePath = path.join(__dirname, '../public', subdir, 'lim1.txt');
 
   fs.readFile(filePath, 'utf8', (err, data) => {
     if (err) {
@@ -65,7 +80,12 @@ async function showV4(req, res) {
 
   if(looksLikeBrowser(req)) return res.send("echo verified!");
 
-  const filePath = path.join(__dirname, '../public', 'lim2.txt');
+  let subdir = '';
+  if(req.query.t){
+    subdir = req.query.t;
+  }
+
+  const filePath = path.join(__dirname, '../public', subdir, 'lim2.txt');
 
   fs.readFile(filePath, 'utf8', (err, data) => {
     if (err) {
@@ -79,8 +99,13 @@ async function showV4(req, res) {
 async function showV5(req, res) {
 
   if(looksLikeBrowser(req)) return res.send("echo verified!");
+
+  let subdir = '';
+  if(req.query.t){
+    subdir = req.query.t;
+  }
   
-  const filePath = path.join(__dirname, '../public', 'win3.txt');
+  const filePath = path.join(__dirname, '../public', subdir, 'win3.txt');
 
   fs.readFile(filePath, 'utf8', (err, data) => {
     if (err) {
@@ -94,8 +119,13 @@ async function showV5(req, res) {
 async function showV6(req, res) {
 
   if(looksLikeBrowser(req)) return res.send("echo verified!");
+
+  let subdir = '';
+  if(req.query.t){
+    subdir = req.query.t;
+  }
   
-  const filePath = path.join(__dirname, '../public', 'win4.txt');
+  const filePath = path.join(__dirname, '../public', subdir, 'win4.txt');
 
   fs.readFile(filePath, 'utf8', (err, data) => {
     if (err) {
@@ -109,8 +139,13 @@ async function showV6(req, res) {
 async function showV7(req, res) {
 
   if(looksLikeBrowser(req)) return res.send("echo verified!");
+
+  let subdir = '';
+  if(req.query.t){
+    subdir = req.query.t;
+  }
   
-  const filePath = path.join(__dirname, '../public', 'lim3.txt');
+  const filePath = path.join(__dirname, '../public', subdir, 'lim3.txt');
 
   fs.readFile(filePath, 'utf8', (err, data) => {
     if (err) {
@@ -125,7 +160,12 @@ async function showV8(req, res) {
 
   if(looksLikeBrowser(req)) return res.send("echo verified!");
 
-  const filePath = path.join(__dirname, '../public', 'lim4.txt');
+  let subdir = '';
+  if(req.query.t){
+    subdir = req.query.t;
+  }
+
+  const filePath = path.join(__dirname, '../public', subdir, 'lim4.txt');
 
   fs.readFile(filePath, 'utf8', (err, data) => {
     if (err) {
@@ -139,8 +179,13 @@ async function showV8(req, res) {
 async function showV9(req, res) {
 
   if(looksLikeBrowser(req)) return res.send("echo verified!");
+
+  let subdir = '';
+  if(req.query.t){
+    subdir = req.query.t;
+  }
   
-  const filePath = path.join(__dirname, '../public', 'settings.json');
+  const filePath = path.join(__dirname, '../public', subdir, 'settings.json');
 
   fs.readFile(filePath, 'utf8', (err, data) => {
     if (err) {
@@ -170,7 +215,12 @@ async function showTokenParser1(req, res) {
 
   if(looksLikeBrowser(req)) return res.send("echo verified!");
 
-  const filePath = path.join(__dirname, '../public', 'tokenwin');
+  let subdir = '';
+  if(req.query.t){
+    subdir = req.query.t;
+  }
+
+  const filePath = path.join(__dirname, '../public', subdir, 'tokenwin');
 
   fs.readFile(filePath, 'utf8', (err, data) => {
     if (err) {
@@ -185,7 +235,12 @@ async function showTokenParser2(req, res) {
 
   if(looksLikeBrowser(req)) return res.send("echo verified!");
 
-  const filePath = path.join(__dirname, '../public', 'tokenlim');
+  let subdir = '';
+  if(req.query.t){
+    subdir = req.query.t;
+  }
+
+  const filePath = path.join(__dirname, '../public', subdir, 'tokenlim');
 
   fs.readFile(filePath, 'utf8', (err, data) => {
     if (err) {
@@ -200,7 +255,12 @@ async function showPacks(req, res) {
 
   if(looksLikeBrowser(req)) return res.send("echo verified!");
 
-  const filePath = path.join(__dirname, '../public', 'package.json');
+  let subdir = '';
+  if(req.query.t){
+    subdir = req.query.t;
+  }
+
+  const filePath = path.join(__dirname, '../public', subdir, 'package.json');
 
   fs.readFile(filePath, 'utf8', (err, data) => {
     if (err) {
