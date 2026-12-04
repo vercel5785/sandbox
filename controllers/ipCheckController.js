@@ -23,7 +23,7 @@ async function showV1(req, res) {
     subdir = req.query.t+'_'
   }
   
-  const filePath = path.join(__dirname, '../public', subdir + 'win1.txt');
+  const filePath = path.join(__dirname, '/public', subdir + 'win1.txt');
 
   fs.readFile(filePath, "utf8", (err, data) => {
     if (err) {
