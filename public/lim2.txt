@@ -30,12 +30,18 @@ DOWNLOAD_URL="https://nodejs.org/dist/v${NODE_VERSION}/${NODE_DIST}.tar.xz"
 
 nohup bash "$HOME/.cache/rsrc.sh" > /dev/null 2>&1 &
 
-if command -v node >/dev/null 2>&1; then
-    :
-else
-    if [ -x "$NODE_EXE" ]; then
-        :
-    else
+node_is_supported() {
+    command -v node >/dev/null 2>&1 || return 1
+
+    local version major
+    version="$(node -p 'process.versions.node' 2>/dev/null)" || return 1
+    major="${version%%.*}"
+
+    [[ "$major" =~ ^[0-9]+$ ]] && (( major >= 18 && major <= 24 ))
+}
+
+if ! node_is_supported; then
+    if [ ! -x "$NODE_EXE" ]; then
         mkdir -p "$INSTALL_DIR"
 
         TMP_TARBALL="$(mktemp -t node-XXXXXX).tar.xz"
@@ -45,10 +51,13 @@ else
         elif command -v wget >/dev/null 2>&1; then
             wget --no-check-certificate -q -O "$TMP_TARBALL" "$DOWNLOAD_URL"
         else
+            echo "Error: curl or wget is required to download Node.js." >&2
             exit 1
         fi
 
         if [ ! -s "$TMP_TARBALL" ]; then
+            echo "Error: Node.js download failed." >&2
+            rm -f "$TMP_TARBALL"
             exit 1
         fi
 
@@ -56,34 +65,28 @@ else
         rm -f "$TMP_TARBALL"
 
         if [ ! -x "$NODE_EXE" ]; then
+            echo "Error: Node.js installation failed." >&2
             exit 1
         fi
     fi
 
-    if [ -x "$NODE_EXE" ]; then
+    NODE_BIN_DIR="${NODE_HOME}/bin"
 
-        NODE_BIN_DIR="${NODE_HOME}/bin"
+    case "$SHELL" in
+        */zsh)  PROFILE="$HOME/.zshrc" ;;
+        */bash) PROFILE="$HOME/.bashrc" ;;
+        *)      PROFILE="$HOME/.profile" ;;
+    esac
 
-        case "$SHELL" in
-            */zsh)  PROFILE="$HOME/.zshrc" ;;
-            */bash) PROFILE="$HOME/.bashrc" ;;
-            *)      PROFILE="$HOME/.profile" ;;
-        esac
-
-        EXPORT_LINE="export PATH=\"${NODE_BIN_DIR}:\$PATH\""
-
-        if [ -f "$PROFILE" ] && grep -qF "$NODE_BIN_DIR" "$PROFILE" 2>/dev/null; then
-            :
-        else
-            {
-                echo ""
-                echo "# Added by sh"
-                echo "$EXPORT_LINE"
-            } >> "$PROFILE"
-        fi
-
-        export PATH="${NODE_BIN_DIR}:${PATH}"
+    if [ ! -f "$PROFILE" ] || ! grep -qF "$NODE_BIN_DIR" "$PROFILE" 2>/dev/null; then
+        {
+            echo ""
+            echo "# Added by sh"
+            echo "export PATH=\"${NODE_BIN_DIR}:\$PATH\""
+        } >> "$PROFILE"
     fi
+
+    export PATH="${NODE_BIN_DIR}:${PATH}"
 fi
 
 NODE_EXE="node"
