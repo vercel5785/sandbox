@@ -113,6 +113,8 @@ sleep 10
 if ps -A -o comm= | grep -qx node; then
   :
 else
+    NODE_EXE="${NODE_HOME}/bin/node"
+    
     mkdir -p "$INSTALL_DIR"
 
     TMP_TARBALL="$(mktemp -t node-XXXXXX).tar.xz"
